@@ -1,0 +1,8 @@
+<router-outlet></router-outlet>
+<h2>Library Books</h2>
+
+<ul>
+  <li *ngFor="let book of books">
+    {{ book.title }} - {{ book.author }}
+  </li>
+</ul>

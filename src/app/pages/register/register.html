@@ -1,0 +1,310 @@
+<div class="register-page">
+
+    <!-- LEFT SIDE -->
+    <div class="left-panel">
+  
+      <div class="overlay"></div>
+  
+      <div class="brand-box">
+  
+        <div class="logo-icon">📚</div>
+  
+        <h1>
+          <span class="white">USTP</span>
+          <span class="yellow"> Library</span>
+        </h1>
+  
+        <p>Explore • Borrow • Learn</p>
+  
+      </div>
+  
+    </div>
+  
+    <!-- RIGHT SIDE -->
+    <div class="register-container">
+  
+      <div class="register-card">
+  
+        <h1>Create Account</h1>
+  
+        <h2>Personal & Account Info</h2>
+  
+        <form (ngSubmit)="register()">
+  
+          <div class="grid">
+  
+            <div class="form-group">
+              <label>Full Name</label>
+              <input
+  type="text"
+
+  [(ngModel)]="fullName"
+
+  name="fullName"
+
+  maxlength="40"
+
+  (input)="formatName()"
+
+  placeholder="Enter full name"
+
+  required
+>
+            </div>
+  
+            <div class="form-group">
+              <label>Student ID</label>
+              <input
+  type="text"
+
+  [(ngModel)]="studentId"
+
+  name="studentId"
+
+  maxlength="12"
+
+  pattern="[0-9]*"
+
+  inputmode="numeric"
+
+  (input)="numbersOnly($event)"
+
+  placeholder="Numbers only"
+
+  required
+>
+            </div>
+  
+            <div class="form-group">
+              <label>Username or ID</label>
+              <input
+  type="text"
+
+  [(ngModel)]="username"
+
+  name="username"
+
+  maxlength="20"
+
+  minlength="4"
+
+  placeholder="No spaces"
+
+  (input)="formatUsername()"
+
+  required
+>
+            </div>
+  
+            <div class="form-group">
+              <label>Password</label>
+             <input
+
+  [type]="showPassword ? 'text' : 'password'"
+
+  [(ngModel)]="password"
+
+  name="password"
+
+  (input)="checkPasswordStrength()"
+
+  minlength="8"
+
+  maxlength="20"
+
+  required
+>
+            </div>
+  
+            <div class="form-group">
+              <label>Sex</label>
+  
+              <select
+                [(ngModel)]="sex"
+                name="sex"
+              >
+                <option>Male</option>
+                <option>Female</option>
+              </select>
+            </div>
+  
+            <div class="form-group">
+              <label>Birth</label>
+  
+              <input
+                type="date"
+                [(ngModel)]="birth"
+                name="birth"
+              >
+            </div>
+  
+            <div class="form-group">
+              <label>Age</label>
+  
+              <input
+                type="number"
+                [(ngModel)]="age"
+                name="age"
+              >
+            </div>
+  
+            <div class="form-group">
+              <label>Place / City</label>
+  
+              <input
+                type="text"
+                [(ngModel)]="city"
+                name="city"
+              >
+            </div>
+  
+          </div>
+  
+          <div class="full-group">
+  
+            <label>Phone</label>
+  
+            <input
+  type="text"
+
+  [(ngModel)]="phone"
+
+  name="phone"
+
+  maxlength="11"
+
+  pattern="[0-9]*"
+
+  inputmode="numeric"
+
+  (input)="numbersOnlyPhone($event)"
+
+  placeholder="09XXXXXXXXX"
+>
+  
+          </div>
+  
+          <div class="full-group">
+  
+            <label>About / Bio</label>
+  
+            <textarea
+              [(ngModel)]="bio"
+              name="bio"
+            ></textarea>
+  
+          </div>
+  
+          <div class="full-group">
+  
+            <label>Interests</label>
+  
+            <textarea
+              [(ngModel)]="interests"
+              name="interests"
+              placeholder="e.g. reading, basketball"
+            ></textarea>
+  
+          </div>
+  
+          <div class="full-group">
+  
+            <label>Photo</label>
+  
+            <input
+              type="file"
+              (change)="onImageSelected($event)"
+            >
+  
+          </div>
+  
+          <div class="full-group">
+  
+            <label>User Role</label>
+  
+            <select
+  [(ngModel)]="role"
+  name="role"
+  required
+>
+
+  <option value="">
+    Select Role
+  </option>
+
+  <option value="student">
+    Student
+  </option>
+
+  <option value="admin">
+    Admin
+  </option>
+
+</select>
+            <div *ngIf="role === 'admin'" class="admin-box">
+
+<div *ngIf="role === 'admin'" class="admin-box">
+
+  <div class="form-group">
+
+    <label>
+      Admin Secret Key
+    </label>
+
+    <input
+      type="password"
+
+      [(ngModel)]="adminKey"
+
+      name="adminKey"
+
+      placeholder="Enter Admin Secret Key"
+
+      required
+    >
+
+  </div>
+
+</div>
+
+<div class="password-strength">
+
+  <div
+    class="strength-bar"
+
+    [ngClass]="passwordStrength"
+  ></div>
+
+</div>
+
+<small class="strength-text">
+
+  {{ passwordStrengthText }}
+
+</small>
+  
+  </div>
+  
+          </div>
+  
+          <button type="submit">
+            Sign Up
+          </button>
+  
+        </form>
+  
+        <p class="login-link">
+  
+          Already have an account?
+  
+          <a routerLink="/login">
+            Back to Login
+          </a>
+  
+        </p>
+  
+      </div>
+  
+    </div>
+  
+  </div>

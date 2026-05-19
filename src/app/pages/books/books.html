@@ -1,0 +1,39 @@
+<div class="container">
+
+  <h1>Book Catalog</h1>
+
+  <div class="card">
+
+    <input type="text" placeholder="Title" [(ngModel)]="title">
+
+    <input type="text" placeholder="Author" [(ngModel)]="author">
+
+    <textarea placeholder="Description" [(ngModel)]="desc"></textarea>
+
+    <input type="number" placeholder="Price" [(ngModel)]="price">
+
+    <button (click)="addBook()">
+      Add Book
+    </button>
+
+  </div>
+
+  <div class="book" *ngFor="let book of books">
+
+    <h3>{{ book.title }}</h3>
+
+    <p>{{ book.author }}</p>
+
+    <p>{{ book.desc }}</p>
+
+    <strong>₱{{ book.price }}</strong>
+
+    <br><br>
+
+    <button (click)="deleteBook(book.id)">
+      Delete
+    </button>
+
+  </div>
+
+</div>
